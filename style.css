@@ -9,7 +9,8 @@
 }
 
 :root {
-    --Chaptery: "Chaptery", sans-serif
+    --Chaptery: "Chaptery", sans-serif;
+    --Fraunces: "Fraunces", sans-serif;
 }
 
 .hidden {
