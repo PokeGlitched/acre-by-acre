@@ -20,7 +20,7 @@ wheatBTN.addEventListener(("click"), () => {
 
     wheat += buttonStrength
 
-    wheatText.textContent = `You own ${wheat} wheat!`
+    updateUI()
 })
 
 farmerBTN.addEventListener(("click"), () => {
