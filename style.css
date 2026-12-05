@@ -1,9 +1,16 @@
+@font-face {
+    font-family: "Chaptery";
+    src: url("fonts/chaptery/Chaptery-Zp1xm.ttf") format("truetype")
+}
+
 :root {
-    
+    --Chaptery: "Chaptery", sans-serif
 }
 
 .hidden {
     display: none;
 }
 
-button {}
+button {
+    font-family: var(--Chaptery);
+}
