@@ -54,8 +54,8 @@ function applyUpgrade(id) {
         window[currentUpgrade.target] *= currentUpgrade.effect.value
     } else if (currentUpgrade.effect.type === "add") {
         window[currentUpgrade.target] += currentUpgrade.effect.value
-    } else if (currentUpgrade.effect.type === "add") {
-        Math.pow(window[currentUpgrade.target], currentUpgrade.effect.value)
+    } else if (currentUpgrade.effect.type === "power") {
+        window[currentUpgrade.target] = Math.pow(window[currentUpgrade.target], currentUpgrade.effect.value)
     }
 }
 
