@@ -36,9 +36,9 @@ function applyUpgrade(id) {
     let currentUpgrade = upgrades.find((u) => u.id === id);
 
     if (currentUpgrade.effect.type === "multiply") {
-        currentUpgrade.target *= currentUpgrade.effect.value
+        window[currentUpgrade.target] *= currentUpgrade.effect.value
     } else if (currentUpgrade.effect.type === "add") {
-        currentUpgrade.target += currentUpgrade.effect.value
+        window[currentUpgrade.target] += currentUpgrade.effect.value
     }
 }
 
@@ -47,10 +47,11 @@ function purchaseUpgrade(id) {
 
     let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
 
-    if (wheat >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level !== currentUpgrade.maxLevel)) {
+    if (wheat >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level < currentUpgrade.maxLevel)) {
         wheat -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
+        idleIncome = farmerProduction
     }   
 }
 
