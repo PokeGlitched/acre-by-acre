@@ -28,6 +28,21 @@ window.upgrades = [
         "farmerProduction", // target
         "multiply", // effectType
         2 // effectValue
+        ),
+    //#endregion
+
+    //#region INCREASE FARMER PRODUCTION
+    increaseClickProduction = new Upgrade(
+        1, // id
+        "Bigger Sickle", // name
+        "Purchase a bigger and better sickle to cut down more wheat with each click!", // desc
+        500, // base Cost
+        0, // level
+        10, // costMult
+        5, // maxLevel
+        "buttonStrength", // target
+        "power", // effectType
+        2 // effectValue
         )
     //#endregion
 ]
@@ -39,6 +54,8 @@ function applyUpgrade(id) {
         window[currentUpgrade.target] *= currentUpgrade.effect.value
     } else if (currentUpgrade.effect.type === "add") {
         window[currentUpgrade.target] += currentUpgrade.effect.value
+    } else if (currentUpgrade.effect.type === "add") {
+        Math.pow(window[currentUpgrade.target], currentUpgrade.effect.value)
     }
 }
 
@@ -57,6 +74,7 @@ function purchaseUpgrade(id) {
         currentUpgrade.level += 1
         applyUpgrade(id)
         idleIncome = farmerProduction * farmers
+        
         updateUI()
     }
 }
