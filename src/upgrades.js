@@ -44,6 +44,11 @@ function applyUpgrade(id) {
 
 function purchaseUpgrade(id) {
     let currentUpgrade = upgrades.find((u) => u.id === id);
+    
+    if (currentUpgrade == undefined) {
+        console.log("UPGRADE ERROR: ID DOES NOT EXIST")
+        return
+    }
 
     let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
 
@@ -52,6 +57,7 @@ function purchaseUpgrade(id) {
         currentUpgrade.level += 1
         applyUpgrade(id)
         idleIncome = farmerProduction
-    }   
+        updateUI()
+    }
 }
 
