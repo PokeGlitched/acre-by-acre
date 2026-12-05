@@ -19,9 +19,9 @@ let upgrades = [
         "Give our farmers a little boon to make them work a little harder!",
         100,
         0,
-        1.5 * this.level,
+        1.5,
         null,
-        2
+        2 * farmerProduction
         )
     //#endregion
 ]

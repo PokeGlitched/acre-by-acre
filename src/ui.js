@@ -8,14 +8,18 @@ const farmerBTN = document.getElementById("employFarmer")
 const upgradesBTN = document.getElementById("upgrades")
 const upgradeContainer = document.getElementById("upgradeContainer")
 
-if (upgradeContainer.className.includes("hidden")) {
+upgradesBTN.addEventListener("click", () => {
+    if (upgradeContainer.className.includes("hidden")) {
     upgradeContainer.classList.remove("hidden")
-} else {
-    upgradeContainer.classList.add("hidden")
-}
+    } else {
+        upgradeContainer.classList.add("hidden")
+    }
+    }
+)
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
     farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second. The next one costs ${farmerCost.toFixed(0)} wheat to hire.`
-};
+}
+
 
