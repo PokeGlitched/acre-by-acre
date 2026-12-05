@@ -6,8 +6,13 @@ const wheatBTN = document.getElementById("getWheat")
 const farmerBTN = document.getElementById("employFarmer")
 
 const upgradesBTN = document.getElementById("upgrades")
+const upgradeContainer = document.getElementById("upgradeContainer")
 
-if ()
+if (upgradeContainer.className.includes("hidden")) {
+    upgradeContainer.classList.remove("hidden")
+} else {
+    upgradeContainer.classList.add("hidden")
+}
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
