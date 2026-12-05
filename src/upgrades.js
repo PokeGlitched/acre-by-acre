@@ -36,13 +36,13 @@ window.upgrades = [
         1, // id
         "Bigger Sickle", // name
         "Purchase a bigger and better sickle to cut down more wheat with each click!", // desc
-        500, // base Cost
+        50, // base Cost
         0, // level
-        10, // costMult
-        5, // maxLevel
+        2.5, // costMult
+        10, // maxLevel
         "buttonStrength", // target
         "power", // effectType
-        2 // effectValue
+        1.5 // effectValue
         )
     //#endregion
 ]
