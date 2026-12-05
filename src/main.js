@@ -2,7 +2,6 @@ let resource_1 = 0
 
 const total = document.getElementById("totalresource")
 const persec = document.getElementById("resourcepersec")
-
 const bigCookie = document.createElement("button")
 
 bigCookie.textContent = "🌾"
@@ -15,7 +14,7 @@ bigCookie.addEventListener("click", () => {
 document.body.appendChild(bigCookie)
 
 const gathererBtn = document.createElement("button")
-gathererBtn.textContent = "im a button"
+gathererBtn.textContent = "purchase gatherer"
 document.body.appendChild(gathererBtn)
 
 const gathererText = document.getElementById("gathererText")
@@ -34,7 +33,9 @@ gathererBtn.addEventListener("click", () => {
 
         gathererText.textContent = `${resource_1} gatherers total! Cost of next gatherer: ${cost}`
 
-        idleIncome += gatherers
+        let gatherersRate = 0.5
+
+        idleIncome += gatherers * gatherersRate
 
         console.log("bought gatherer")
     } else {
