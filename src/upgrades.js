@@ -25,7 +25,7 @@ let upgrades = [
         0, // level
         1.5, // costMult
         null, // maxLevel
-        farmerProduction, // target
+        "farmerProduction", // target
         "multiply", // effectType
         2 // effectValue
         )
@@ -47,11 +47,10 @@ function purchaseUpgrade(id) {
 
     let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
 
-    if (wheat >= currentCost && currentUpgrade.level !== currentUpgrade.maxLevel) {
+    if (wheat >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level !== currentUpgrade.maxLevel)) {
         wheat -= currentCost
         currentUpgrade.level += 1
-    }
-
-    applyUpgrade(id)
+        applyUpgrade(id)
+    }   
 }
 
