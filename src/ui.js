@@ -42,9 +42,13 @@ setInterval(() => {
             currentUpgLevel.textContent = `Level / Max: ${currentUpgrade.level} / ${currentUpgrade.maxLevel}`
             currentUpgCard.appendChild(currentUpgLevel)
 
-            let currentUpgCost = document.createElement("p")
-            currentUpgCost.textContent = `${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)}`
+            let currentUpgCost = document.createElement("button")
+            currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`
             currentUpgCard.appendChild(currentUpgCost)
+
+            currentUpgCost.addEventListener(("click"), () => {
+                purchaseUpgrade(currentUpgrade.id)
+            })
 
             upgradeContainer.appendChild(currentUpgCard)
         }
