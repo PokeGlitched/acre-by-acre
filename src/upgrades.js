@@ -26,25 +26,14 @@ let upgrades = [
         1.5, // costMult
         null, // maxLevel
         farmerProduction, // target
-        multiply, // effectType
+        "multiply", // effectType
         2 // effectValue
         )
     //#endregion
 ]
 
-function purchaseUpgrade(id) {
-    let currentUpgrade = users.find((u) => u.id === id);
-
-    let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
-
-    if (wheat >= currentCost && currentUpgrade.level !== currentUpgrade.maxLevel) {
-        wheat -= currentCost
-        level += 1
-    }
-}
-
 function applyUpgrade(id) {
-    let currentUpgrade = users.find((u) => u.id === id);
+    let currentUpgrade = upgrades.find((u) => u.id === id);
 
     if (currentUpgrade.effect.type === "multiply") {
         currentUpgrade.target *= currentUpgrade.effect.value
@@ -52,3 +41,17 @@ function applyUpgrade(id) {
         currentUpgrade.target += currentUpgrade.effect.value
     }
 }
+
+function purchaseUpgrade(id) {
+    let currentUpgrade = upgrades.find((u) => u.id === id);
+
+    let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
+
+    if (wheat >= currentCost && currentUpgrade.level !== currentUpgrade.maxLevel) {
+        wheat -= currentCost
+        currentUpgrade.level += 1
+    }
+
+    applyUpgrade(id)
+}
+
