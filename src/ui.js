@@ -28,6 +28,7 @@ setInterval(() => {
             if (!currentUpgrade) continue
 
             let currentUpgCard = document.createElement("div")
+            currentUpgCard.classList.add("upgrade")
 
             let currentUpgName = document.createElement("p")
             currentUpgName.textContent = `${currentUpgrade.name}`

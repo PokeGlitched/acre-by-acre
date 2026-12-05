@@ -24,3 +24,14 @@ p {
 button {
     font-family: var(--Fraunces)
 }
+
+.upgrade {
+    border-radius: 8px;
+    border-color: black;
+    padding: 16px;
+    background-color: #ffffff;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+} 
