@@ -17,30 +17,39 @@ upgradesBTN.addEventListener("click", () => {
     }
 )
 
-if (upgrades) {
-    for (let i = 0; i < upgrades.length; i++) {
-        let currentUpgrade = upgrades.find((u) => u.id === i);
-        let currentUpgCard = document.createElement("div")
+setInterval(() => {
+    if (upgrades) {
 
-        let currentUpgName = document.createElement("p")
-        currentUpgName.textContent = `${currentUpgrade.name}`
-        currentUpgCard.appendChild(currentUpgName)
+        upgradeContainer.innerHTML = ""
 
-        let currentUpgDesc = document.createElement("p")
-        currentUpgDesc.textContent = `${currentUpgrade.description}`
-        currentUpgCard.appendChild(currentUpgDesc)
+        for (let i = 0; i < upgrades.length; i++) {
+            let currentUpgrade = upgrades.find((u) => u.id === i);
 
-        let currentUpgLevel = document.createElement("p")
-        currentUpgLevel.textContent = `Level / Max: ${currentUpgrade.level} / ${currentUpgrade.maxLevel}`
-        currentUpgCard.appendChild(currentUpgLevel)
+            if (!currentUpgrade) continue
 
-        let currentUpgCost = document.createElement("p")
-        currentUpgCost.textContent = `${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)}`
-        currentUpgCard.appendChild(currentUpgCost)
+            let currentUpgCard = document.createElement("div")
 
-        upgradeContainer.appendChild(currentUpgCard)
+            let currentUpgName = document.createElement("p")
+            currentUpgName.textContent = `${currentUpgrade.name}`
+            currentUpgCard.appendChild(currentUpgName)
+
+            let currentUpgDesc = document.createElement("p")
+            currentUpgDesc.textContent = `${currentUpgrade.description}`
+            currentUpgCard.appendChild(currentUpgDesc)
+
+            let currentUpgLevel = document.createElement("p")
+            currentUpgLevel.textContent = `Level / Max: ${currentUpgrade.level} / ${currentUpgrade.maxLevel}`
+            currentUpgCard.appendChild(currentUpgLevel)
+
+            let currentUpgCost = document.createElement("p")
+            currentUpgCost.textContent = `${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)}`
+            currentUpgCard.appendChild(currentUpgCost)
+
+            upgradeContainer.appendChild(currentUpgCard)
+        }
     }
-}
+}, 1000)
+
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
     farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second. The next one costs ${farmerCost.toFixed(0)} wheat to hire.`
