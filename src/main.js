@@ -40,3 +40,8 @@ farmerBTN.addEventListener(("click"), () => {
         farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second.`
     }
 })
+
+setInterval(() => {
+    wheat += idleIncome / 10
+    wheatText.textContent = `You own ${wheat} wheat!`
+}, 100)
