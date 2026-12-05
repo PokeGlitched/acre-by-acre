@@ -56,7 +56,7 @@ function purchaseUpgrade(id) {
         wheat -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
-        idleIncome = farmerProduction
+        idleIncome = farmerProduction * farmers
         updateUI()
     }
 }
