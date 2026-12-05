@@ -16,14 +16,13 @@ document.body.appendChild(bigCookie)
 
 const gathererBtn = document.createElement("button")
 gathererBtn.textContent = "im a button"
+document.body.appendChild(gathererBtn)
 
 const gathererText = document.getElementById("gathererText")
-document.body.appendChild(gathererText)
 
 let gatherers = 0
 let cost = 1
-
-
+let idleIncome = 0
 
 gathererBtn.addEventListener("click", () => {
     if (resource_1 >= cost) {
@@ -34,5 +33,17 @@ gathererBtn.addEventListener("click", () => {
         cost = Math.floor(10 * Math.pow(1.15, gatherers))
 
         gathererText.textContent = `${resource_1} gatherers total! Cost of next gatherer: ${cost}`
+
+        idleIncome += gatherers
+
+        console.log("bought gatherer")
+    } else {
+        console.log(`${resource_1} gatherers total! Cost of next gatherer: ${cost}. Need ${cost - resource_1}`)
     }
 })
+
+if (idleIncome > 0) {
+    const counterInterval = setInterval(() => {
+        resource_1 += idleIncome
+    }, 1000);
+}
