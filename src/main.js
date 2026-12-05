@@ -12,6 +12,9 @@ let idleIncome = 0
 
 wheatBTN.addEventListener(("click"), () => {
     if (farmerBTN.className.includes("hidden")) {
+        farmerBTN.classList.remove("hidden")
+    }
+    if (farmerText.className.includes("hidden")) {
         farmerText.classList.remove("hidden")
     }
 })
