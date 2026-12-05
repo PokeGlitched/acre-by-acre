@@ -1,11 +1,3 @@
-const wheatText = document.getElementById("wheatCount")
-const farmerText = document.getElementById("farmerCount")
-
-
-const wheatBTN = document.getElementById("getWheat")
-const farmerBTN = document.getElementById("employFarmer")
-
-
 let wheat = 0
 let farmers = 0
 let idleIncome = 0
