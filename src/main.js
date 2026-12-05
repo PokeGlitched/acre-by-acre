@@ -1,12 +1,14 @@
-let wheat = 0
-let farmers = 0
-let idleIncome = 0
-let buttonStrength = 1
+//#region VARS
+window.wheat = 0
+window.farmers = 0
+window.idleIncome = 0
+window.buttonStrength = 1
 
-let farmerCost = 1
-let baseCost = 1
-let costMult = 1.15
-let farmerProduction = 1
+window.farmerCost = 1
+window.baseCost = 1
+window.costMult = 1.15
+window.farmerProduction = 1
+//#endregion
 
 wheatBTN.addEventListener(("click"), () => {
     if (farmerBTN.className.includes("hidden")) {
