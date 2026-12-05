@@ -1,5 +1,5 @@
 class Upgrade {
-    constructor(id, name, description, baseCost, level, costMultiplier, maxLevel, effect) {
+    constructor(id, name, description, baseCost, level, costMultiplier, maxLevel, target, effectType, effectValue) {
         this.id = id
         this.name = name
         this.description = description
@@ -7,21 +7,27 @@ class Upgrade {
         this.level = level
         this.costMultiplier = costMultiplier
         this.maxLevel = maxLevel
-        this.effect = effect
+        this.target = target
+        this.effect = {
+            type: effectType,
+            value: effectValue
+        }
     }
 }
 
 let upgrades = [
     //#region INCREASE FARMER PRODUCTION
     increaseFarmerProduction = new Upgrade(
-        0, 
-        "Juice Up Your Farmers",
-        "Give our farmers a little boon to make them work a little harder!",
-        100,
-        0,
-        1.5,
-        null,
-        2 * farmerProduction
+        0, // id
+        "Juice Up Your Farmers", // name
+        "Give our farmers a little boon to make them work a little harder!", // desc
+        100, // base Cost
+        0, // level
+        1.5, // costMult
+        null, // maxLevel
+        farmerProduction, // target
+        multiply, // effectType
+        2 // effectValue
         )
     //#endregion
 ]
@@ -34,5 +40,15 @@ function purchaseUpgrade(id) {
     if (wheat >= currentCost && currentUpgrade.level !== currentUpgrade.maxLevel) {
         wheat -= currentCost
         level += 1
+    }
+}
+
+function applyUpgrade(id) {
+    let currentUpgrade = users.find((u) => u.id === id);
+
+    if (currentUpgrade.effect.type === "multiply") {
+        currentUpgrade.target *= currentUpgrade.effect.value
+    } else if (currentUpgrade.effect.type === "add") {
+        currentUpgrade.target += currentUpgrade.effect.value
     }
 }
