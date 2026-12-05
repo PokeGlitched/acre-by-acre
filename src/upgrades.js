@@ -24,7 +24,7 @@ window.upgrades = [
         100, // base Cost
         0, // level
         1.5, // costMult
-        null, // maxLevel
+        5, // maxLevel
         "farmerProduction", // target
         "multiply", // effectType
         2 // effectValue

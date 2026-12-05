@@ -17,7 +17,28 @@ upgradesBTN.addEventListener("click", () => {
     }
 )
 
+for (let i = 0; i < upgrades.length; i++) {
+    let currentUpgrade = upgrades.find((u) => u.id === i);
+    let currentUpgCard = document.getElementById("div")
 
+    let currentUpgName = document.getElementById("p")
+    currentUpgName.textContent = `${currentUpgrade.name}`
+    currentUpgCard.appendChild(currentUpgName)
+
+    let currentUpgDesc = document.getElementById("p")
+    currentUpgDesc.textContent = `${currentUpgrade.desc}`
+    currentUpgCard.appendChild(currentUpgDesc)
+
+    let currentUpgLevel = document.getElementById("p")
+    currentUpgLevel.textContent = `Level / Max: ${currentUpgrade.level} / ${currentUpgrade.maxLevel}`
+    currentUpgCard.appendChild(currentUpgLevel)
+
+    let currentUpgCost = document.getElementById("p")
+    currentUpgCost.textContent = `${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)}`
+    currentUpgCard.appendChild(currentUpgCost)
+
+    upgradeContainer.appendChild(currentUpgCard)
+}
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
