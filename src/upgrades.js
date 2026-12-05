@@ -26,6 +26,13 @@ let upgrades = [
     //#endregion
 ]
 
-function purchaseUpgrade() {
-    
+function purchaseUpgrade(id) {
+    let currentUpgrade = users.find((u) => u.id === id);
+
+    let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
+
+    if (wheat >= currentCost && currentUpgrade.level !== currentUpgrade.maxLevel) {
+        wheat -= currentCost
+        level += 1
+    }
 }
