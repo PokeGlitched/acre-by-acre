@@ -55,7 +55,11 @@ function applyUpgrade(id) {
     } else if (currentUpgrade.effect.type === "add") {
         window[currentUpgrade.target] += currentUpgrade.effect.value
     } else if (currentUpgrade.effect.type === "power") {
+        if (window[currentUpgrade.target] === 1 || window[currentUpgrade.target] === 0) {
+            window[currentUpgrade.target] = currentUpgrade.effect.value
+        } else {
         window[currentUpgrade.target] = Math.pow(window[currentUpgrade.target], currentUpgrade.effect.value)
+        }
     }
 }
 
