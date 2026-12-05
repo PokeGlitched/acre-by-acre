@@ -1,0 +1,11 @@
+const wheatText = document.getElementById("wheatCount")
+const farmerText = document.getElementById("farmerCount")
+
+
+const wheatBTN = document.getElementById("getWheat")
+const farmerBTN = document.getElementById("employFarmer")
+
+window.updateUI = function() {
+    wheatText.textContent = `You own ${wheat} wheat!`
+    farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second.`
+};

@@ -37,11 +37,11 @@ farmerBTN.addEventListener(("click"), () => {
         idleIncome = farmers * farmerProduction
         farmerCost = (baseCost * Math.pow(costMult, farmers))
 
-        farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second.`
+        updateUI()
     }
 })
 
 setInterval(() => {
     wheat += idleIncome / 10
-    wheatText.textContent = `You own ${wheat} wheat!`
+    updateUI()
 }, 100)
