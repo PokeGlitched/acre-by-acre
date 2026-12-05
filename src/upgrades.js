@@ -15,7 +15,7 @@ class Upgrade {
     }
 }
 
-let upgrades = [
+window.upgrades = [
     //#region INCREASE FARMER PRODUCTION
     increaseFarmerProduction = new Upgrade(
         0, // id
