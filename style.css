@@ -3,6 +3,11 @@
     src: url("fonts/chaptery/Chaptery-Zp1xm.ttf") format("truetype")
 }
 
+@font-face {
+    font-family: "Fraunces";
+    src: url(fonts/fraunces/static/Fraunces_72pt_SuperSoft-SemiBold.ttf) format("truetype")
+}
+
 :root {
     --Chaptery: "Chaptery", sans-serif
 }
@@ -11,6 +16,10 @@
     display: none;
 }
 
-button {
+p {
     font-family: var(--Chaptery);
+}
+
+button {
+    font-family: var(--Fraunces)
 }
