@@ -1,3 +1,4 @@
+//#region consts
 const wheatText = document.getElementById("wheatCount")
 const farmerText = document.getElementById("farmerCount")
 const marketText = document.getElementById("marketCount")
@@ -25,7 +26,27 @@ const sect = {
     Mark: document.getElementById("sectMark"),
     Upgs: document.getElementById("sectUpgs"),
 }
+//#endregion
 
+//#region nav
+nav.Farm.addEventListener(("click"), () => {
+    sect.Mark.style.display = "none"
+    sect.Upgs.style.display = "none"
+    sect.Farm.style.display = "flex"
+})
+
+nav.Mark.addEventListener(("click"), () => {
+    sect.Mark.style.display = "flex"
+    sect.Upgs.style.display = "none"
+    sect.Farm.style.display = "none"
+})
+
+nav.Upgs.addEventListener(("click"), () => {
+    sect.Mark.style.display = "none"
+    sect.Upgs.style.display = "flex"
+    sect.Farm.style.display = "none"
+})
+//#endregion
 
 upgradesBTN.addEventListener("click", () => {
     if (upgradeContainer.className.includes("hidden")) {
