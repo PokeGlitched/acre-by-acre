@@ -25,13 +25,12 @@ window.addEventListener("notEnoughWheat", (event) => {
     currentUpgCost.textContent = "Not enough wheat to purchase this upgrade!"
     setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
 })
-
 window.addEventListener("maxLevelReached", (event) => {
     let currentUpgradeId = event.detail.id
     let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
     let currentUpgCost = currentUpgCard.lastElementChild
-    currentUpgCost.textContent = "Reached Max Level for This Upgrade"
+    currentUpgCost.textContent = "Max Level Reached (for this upgrade - try another one!)"
     setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
 })
 
