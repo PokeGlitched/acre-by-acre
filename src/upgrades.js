@@ -108,7 +108,7 @@ function purchaseUpgrade(id) {
             detail: {id: currentUpgrade.id}
         }))
     } else if (coins < currentCost) {
-        window.dispatchEvent(new CustomEvent("maxLevelReached", {
+        window.dispatchEvent(new CustomEvent("notEnoughWheat", {
             detail: {id: currentUpgrade.id}
         }))
     } else {
