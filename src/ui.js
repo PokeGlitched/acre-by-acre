@@ -7,6 +7,8 @@ const wheatBTN = document.getElementById("getWheat")
 const farmerBTN = document.getElementById("employFarmer")
 const marketBTN = document.getElementById("marketSell")
 
+const rebirthBTN = document.getElementById("winterRebirth")
+
 const wheatProduction = document.getElementById("wheatMeter")
 
 const upgradesBTN = document.getElementById("upgrades")
@@ -22,12 +24,14 @@ const nav = {
     Farm: document.getElementById("navFarm"),
     Mark: document.getElementById("navMark"),
     Upgs: document.getElementById("navUpgs"),
+    Wntr: document.getElementById("navWntr"),
 }
 
 const sect = {
     Farm: document.getElementById("sectFarm"),
     Mark: document.getElementById("sectMark"),
     Upgs: document.getElementById("sectUpgs"),
+    Wntr: document.getElementById("navWntr"),
 }
 //#endregion
 
@@ -36,25 +40,36 @@ const sect = {
     sect.Mark.style.display = "none"
     sect.Upgs.style.display = "none"
     sect.Farm.style.display = "flex"
+    sect.Wntr.style.display = "none"
 
 nav.Farm.addEventListener(("click"), () => {
     sect.Mark.style.display = "none"
     sect.Upgs.style.display = "none"
     sect.Farm.style.display = "flex"
+    sect.Wntr.style.display = "none"
 })
 
 nav.Mark.addEventListener(("click"), () => {
     sect.Mark.style.display = "flex"
     sect.Upgs.style.display = "none"
     sect.Farm.style.display = "none"
+    sect.Wntr.style.display = "none"
 })
 
 nav.Upgs.addEventListener(("click"), () => {
     sect.Mark.style.display = "none"
     sect.Upgs.style.display = "flex"
     sect.Farm.style.display = "none"
+    sect.Wntr.style.display = "none"
 
     renderUpgrades()
+})
+
+nav.Wntr.addEventListener(("click"), () => {
+    sect.Mark.style.display = "none"
+    sect.Upgs.style.display = "none"
+    sect.Farm.style.display = "none"
+    sect.Wntr.style.display = "flex"
 })
 //#endregion
 

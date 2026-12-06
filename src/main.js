@@ -38,6 +38,7 @@ wheatBTN.addEventListener(("click"), () => {
     }
 
     wheat += buttonStrength
+    window.winterSurvived = winterCheck()
 
     updateUI()
 })
@@ -56,6 +57,7 @@ farmerBTN.addEventListener(("click"), () => {
 
 setInterval(() => {
     wheat += wheatIdleIncome / 10
+    window.winterSurvived = winterCheck()
     updateUI()
 }, 100)
 
