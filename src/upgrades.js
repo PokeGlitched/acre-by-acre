@@ -103,24 +103,20 @@ function purchaseUpgrade(id) {
 
     let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
 
-    if (coins >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level < currentUpgrade.maxLevel)) {
+    if (currentUpgrade.level >= currentUpgrade.maxLevel) {
+        window.dispatchEvent(new CustomEvent("maxLevelReached", {
+            detail: {id: currentUpgrade.id}
+        }))
+    } else if (coins < currentCost) {
+        window.dispatchEvent(new CustomEvent("maxLevelReached", {
+            detail: {id: currentUpgrade.id}
+        }))
+    } else {
         coins -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
         wheatIdleIncome = wheatFarmerProduction * wheatFarmers
         updateUI()
         renderUpgrades()
-    } else if (coins < currentCost) {
-        window.dispatchEvent(new CustomEvent("notEnoughWheat", {
-            detail: {
-                id: currentUpgrade.id
-            }
-        }));
-    } else if (currentUpgrade.level >= currentUpgrade.maxLevel) {
-        window.dispatchEvent(new CustomEvent("maxLevelReached", {
-            detail: {
-                id: currentUpgrade.id
-            }
-        }));
     }
 }
