@@ -139,7 +139,7 @@ button {
     border-style: dashed;
     padding: 16px;
     margin: 16px;
-
+    text-align: center;
     font-family: var(--Fraunces);
 }
 
@@ -147,6 +147,10 @@ button {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
+    justify-content: center;
+    width: 100%;
+    max-width: 256px;
+    margin: 0 auto;
 }
 
 .plot {
@@ -161,14 +165,18 @@ button {
 }
 
 .wheat {
-    width: 8px;
-    height: 16px;
+    width: 10%;
+    height: 40%;
     aspect-ratio: 1/2;
     background-color: #edc05e;
     z-index: 10;
     display: flex;
-    border-top-left-radius: 1px;
-    border-top-right-radius: 1px;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+    position: relative;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
 
     ::before {
         content: "";
@@ -176,6 +184,7 @@ button {
         height: 16px;
         background-color: #edc05e;
         border-radius: 50%;
+        position: absolute;
     }
 
     ::after {
