@@ -1,9 +1,11 @@
 const wheatText = document.getElementById("wheatCount")
 const farmerText = document.getElementById("farmerCount")
+const marketText = document.getElementById("marketCount")
 
 
 const wheatBTN = document.getElementById("getWheat")
 const farmerBTN = document.getElementById("employFarmer")
+const marketBTN = document.getElementById("marketSell")
 
 const upgradesBTN = document.getElementById("upgrades")
 const upgradeContainer = document.getElementById("upgradeContainer")
@@ -78,6 +80,7 @@ window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
     farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second. The next one costs ${farmerCost.toFixed(0)} wheat to hire.`
     wheatBTN.textContent = `+${Math.ceil(buttonStrength)}🌾`
+    
 }
 
 
