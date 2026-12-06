@@ -186,7 +186,7 @@ window.updateFarmVisual = function() {
 
 window.updateFarmVisual()
 
-function winterCheck() {
+window.winterCheck = function() {
     return Object.values(plotGrowth).every((plot) => {
         return window.wheat >= plot.full
     })
