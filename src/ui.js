@@ -58,17 +58,21 @@ window.addEventListener("notEnoughWheat", (event) => {
     let currentUpgradeId = event.detail.id
     let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
-    let currentUpgCost = currentUpgCard.lastElementChild
-    currentUpgCost.textContent = "Not enough coins to purchase this upgrade!"
-    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
+    if (currentUpgCard != null) {
+        let currentUpgCost = currentUpgCard.lastElementChild
+        currentUpgCost.textContent = "Not enough coins to purchase this upgrade!"
+        setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
+    }
 })
 window.addEventListener("maxLevelReached", (event) => {
     let currentUpgradeId = event.detail.id
     let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
-    let currentUpgCost = currentUpgCard.lastElementChild
-    currentUpgCost.textContent = "Max Level Reached (for this upgrade - try another one!)"
-    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
+    if (currentUpgCard != null) {
+        let currentUpgCost = currentUpgCard.lastElementChild
+        currentUpgCost.textContent = "Max Level Reached (for this upgrade - try another one!)"
+        setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
+    }
 })
 //#endregion
 
@@ -78,9 +82,9 @@ function renderUpgrades() {
     if (upgrades) {
         upgradeContainer.innerHTML = ""
 
-        let currentUpgrade = upgrades[currentUpgIndex];
+        if (!upgrades[currentUpgIndex]) currentUpgIndex = 0
 
-        if (!currentUpgrade) currentUpgIndex = 0
+        let currentUpgrade = upgrades[currentUpgIndex];
 
         let currentUpgCard = document.createElement("div")
         currentUpgCard.classList.add("upgrade")
