@@ -7,6 +7,15 @@
       z-index: 1001;
 }
 
+.fadeout {
+    animation: fadeOut 1s ease forwards;
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; }
+    to { opacity: 0; }
+}
+
 @font-face {
     font-family: "Chaptery";
     src: url("fonts/chaptery/Chaptery-Zp1xm.ttf") format("truetype")

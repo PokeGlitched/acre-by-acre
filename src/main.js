@@ -17,6 +17,12 @@ window.maxPrice = 5
 window.marketInt = 10000
 //#endregion
 
+window.addEventListener(("click"), () => {
+    if (!farmerBTN.className.includes("fadeout")) {
+        farmerBTN.classList.add("fadeout")
+    }
+})
+
 wheatBTN.addEventListener(("click"), () => {
     if (farmerBTN.className.includes("hidden")) {
         farmerBTN.classList.remove("hidden")
