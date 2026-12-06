@@ -2,7 +2,6 @@ const wheatText = document.getElementById("wheatCount")
 const farmerText = document.getElementById("farmerCount")
 const marketText = document.getElementById("marketCount")
 
-
 const wheatBTN = document.getElementById("getWheat")
 const farmerBTN = document.getElementById("employFarmer")
 const marketBTN = document.getElementById("marketSell")
@@ -14,6 +13,13 @@ const upgradeContainer = document.getElementById("upgradeContainer")
 
 const header = document.querySelector("header")
 const gameContainer = document.getElementById("gameContainer")
+
+const nav = {
+    Farm: document.getElementById("navFarm"),
+    Mark: document.getElementById("navMark"),
+    Upgs: document.getElementById("navUpgs"),
+}
+
 
 upgradesBTN.addEventListener("click", () => {
     if (upgradeContainer.className.includes("hidden")) {
