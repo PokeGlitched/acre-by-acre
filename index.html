@@ -14,6 +14,11 @@
     <p>Click to Start</p>
 </header>
 
+<nav id="gameNav">
+    <button id="navFarm">Farm</button>
+    <button id="navMark">Market</button>
+    <button id="navUpgs">Upgrades</button>
+</nav>
 
 <div id="gameContainer">
 <div id="resourceDashboard">
@@ -35,12 +40,17 @@
     </div>
 </div>
 <br><br>
-<button id="getWheat">+1🌾</button>
-<button id="employFarmer" class="hidden">+1🧑‍🌾 (Auto +1🌾Per Second)</button>
+<section id="sectFarm">
+    <button id="getWheat">+1🌾</button>
+    <button id="employFarmer" class="hidden">+1🧑‍🌾 (Auto +1🌾Per Second)</button>
+</section>
 <br><br>
-<button id="marketSell" class="hidden">Sell 1 Wheat for +1🪙</button>
-<br><br>
-<button id="upgrades">Click to Toggle Upgrades Visibility</button>
+<section id="sectMark">
+    <button id="marketSell" class="hidden">Sell 1 Wheat for +1🪙</button>
+</section>
+<section id="sectUpgs">
+    <button id="upgrades">Click to Toggle Upgrades Visibility</button>
+</section>
 <br><br>
 <div id="upgradeContainer" class="hidden"></div>
 </div>
