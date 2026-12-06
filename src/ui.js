@@ -8,6 +8,7 @@ const farmerBTN = document.getElementById("employFarmer")
 const marketBTN = document.getElementById("marketSell")
 
 const rebirthBTN = document.getElementById("winterRebirth")
+rebirthBTN.disabled = true
 
 const wheatProduction = document.getElementById("wheatMeter")
 
@@ -206,5 +207,9 @@ window.updateUI = function() {
     marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
     wheatProduction.textContent = `You make ${wheatIdleIncome} wheat per second.`
     updateFarmVisual()
+    if (window.winterSurvived) {
+        rebirthBTN.disabled = false
+    } else
+        rebirthBTN.disabled = true
 }
 
