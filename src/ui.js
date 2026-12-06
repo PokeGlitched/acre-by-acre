@@ -154,7 +154,7 @@ nextUpgrade.addEventListener(("click"), () => {
 const farmPlots = document.querySelectorAll(".plot")
 const farmWheat = document.querySelectorAll(".wheat")
 
-let plotGrowth = {
+window.plotGrowth = {
     0: {
         growing: 1,
         full: 100

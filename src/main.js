@@ -11,10 +11,13 @@ window.wheatFarmerProduction = 1
 
 window.coins = 0
 window.wheatPrice = 1
-window.autoSell = false
 window.minPrice = 0.25
 window.maxPrice = 5
 window.marketInt = 10000
+
+window.rebirthPoints = 0
+window.rebirthCounts = 0
+window.winterWheatGoal = window.plotGrowth[3].full
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -80,3 +83,42 @@ marketBTN.addEventListener(("click"), () => {
         updateUI()
     }
 )
+
+window.rebirth = function () {
+    if (window.winterSurvived) {
+        function fibonacciRecursive(n) {
+        if (n < 2) {
+            return n;
+        }
+        return fibonacciRecursive(n - 1) + fibonacciRecursive(n - 2);
+        }
+
+        window.rebirthPoints += fibonacciRecursive(rebirthCounts + 4)
+        rebirthCounts += 1
+
+        window.wheat = 0
+        window.wheatFarmers = 0
+        window.wheatIdleIncome = 0
+        window.buttonStrength = 1
+
+        window.wheatFarmerCost = 1
+        window.baseCost = 1
+        window.costMult = 1.15
+        window.wheatFarmerProduction = 1
+
+        window.coins = 0
+        window.wheatPrice = 1
+        window.minPrice = 0.25
+        window.maxPrice = 5
+        window.marketInt /= 
+        window.winterWheatGoal *= 10
+    
+        window.winterSurvived = false
+
+        updateUI()
+    }
+}
+
+rebirthBTN.addEventListener(("click"), () => {
+    window.rebirth()
+})
