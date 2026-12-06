@@ -86,7 +86,7 @@ setInterval(() => {
 }, marketInt)
 
 marketBTN.addEventListener(("click"), () => {
-        coins += (wheat * wheatPrice).toFixed(2)
+        coins += wheat * wheatPrice
         wheat -= wheat
         updateUI()
     }
