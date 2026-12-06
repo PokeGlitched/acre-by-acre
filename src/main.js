@@ -19,27 +19,8 @@ window.marketInt = 10000
 
 wheatBTN.addEventListener(("click"), () => {
     header.classList.add("fadeout")
-
-    if (farmerBTN.className.includes("hidden")) {
-        farmerBTN.classList.remove("hidden")
-        farmerBTN.classList.add("fadeIn")
-    }
-    if (farmerText.className.includes("hidden")) {
-        farmerText.classList.remove("hidden")
-        farmerText.classList.add("fadeIn")
-    }
-    if (marketText.className.includes("hidden")) {
-        marketText.classList.remove("hidden")
-        marketText.classList.add("fadeIn")
-    }
-    if (marketBTN.className.includes("hidden")) {
-        marketBTN.classList.remove("hidden")
-        marketBTN.classList.add("fadeIn")
-    }
-
     wheat += buttonStrength
     window.winterSurvived = window.winterCheck()
-
     updateUI()
 })
 
