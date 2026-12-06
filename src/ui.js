@@ -32,6 +32,11 @@ const sect = {
 //#endregion
 
 //#region nav
+
+    sect.Mark.style.display = "none"
+    sect.Upgs.style.display = "none"
+    sect.Farm.style.display = "flex"
+
 nav.Farm.addEventListener(("click"), () => {
     sect.Mark.style.display = "none"
     sect.Upgs.style.display = "none"
