@@ -80,6 +80,9 @@ function purchaseUpgrade(id) {
         idleIncome = farmerProduction * farmers
         
         updateUI()
+    } else if (wheat < currentCost) {
+        dispatchEvent(window.CustomEvent("notEnoughWheat"))
+    } else if (currentUpgrade.level >= currentUpgrade.maxLevel) {
+        dispatchEvent(window.CustomEvent("reachedMaxLevel"))
     }
 }
-

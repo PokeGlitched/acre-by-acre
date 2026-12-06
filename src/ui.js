@@ -51,6 +51,11 @@ setInterval(() => {
             })
 
             upgradeContainer.appendChild(currentUpgCard)
+
+            addEventListener("notEnoughWheat", () => {
+                currentUpgCost.textContent = "Not enough wheat to purchase this upgrade!"
+                setTimeout((currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
+            })
         }
     }
 }, 1000)
