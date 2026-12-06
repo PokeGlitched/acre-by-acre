@@ -20,6 +20,12 @@ const nav = {
     Upgs: document.getElementById("navUpgs"),
 }
 
+const sect = {
+    Farm: document.getElementById("sectFarm"),
+    Mark: document.getElementById("sectMark"),
+    Upgs: document.getElementById("sectUpgs"),
+}
+
 
 upgradesBTN.addEventListener("click", () => {
     if (upgradeContainer.className.includes("hidden")) {
