@@ -136,38 +136,57 @@ nextUpgrade.addEventListener(("click"), () => {
 const farmPlots = document.querySelectorAll(".plot")
 const farmWheat = document.querySelectorAll(".wheat")
 
+let plotGrowth = {
+    0: {
+        growing: 1,
+        full: 100
+    },
+    1: {
+        growing: 101,
+        full: 1000,
+    },
+    2: {
+        growing: 1001,
+        full: 10000,
+    },
+    3: {
+        growing: 10001,
+        full: 100000
+    }
+}
+
 window.updateFarmVisual = function() {
     for (let i = 0; i < farmWheat.length; i++) {
         farmPlots[i].classList.remove("empty", "growing", "full")
         
         if (i === 0) {
-        if (wheat > 100) {
+        if (window.wheat > 100) {
             farmPlots[i].classList.add("full")
-        } else if (wheat > 1) {
+        } else if (window.wheat > 1) {
             farmPlots[i].classList.add("growing")
         } else {
             farmPlots[i].classList.add("empty")
         }
         } else if (i === 1) {
-        if (wheat > 1000) {
+        if (window.wheat > 1000) {
             farmPlots[i].classList.add("full")
-        } else if (wheat > 101) {
+        } else if (window.wheat > 101) {
             farmPlots[i].classList.add("growing")
         } else {
             farmPlots[i].classList.add("empty")
         }
         } else if (i === 2) {
-        if (wheat > 10000) {
+        if (window.wheat > 10000) {
             farmPlots[i].classList.add("full")
-        } else if (wheat > 1001) {
+        } else if (window.wheat > 1001) {
             farmPlots[i].classList.add("growing")
         } else {
             farmPlots[i].classList.add("empty")
         }
         } else {
-        if (wheat > 100000) {
+        if (window.wheat > 100000) {
             farmPlots[i].classList.add("full")
-        } else if (wheat > 10001) {
+        } else if (window.wheat > 10001) {
             farmPlots[i].classList.add("growing")
         } else {
             farmPlots[i].classList.add("empty")
@@ -175,6 +194,8 @@ window.updateFarmVisual = function() {
         }
     }
 }
+
+updateFarmVisual()
 //#endregion
 
 window.updateUI = function() {
