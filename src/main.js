@@ -22,15 +22,19 @@ wheatBTN.addEventListener(("click"), () => {
 
     if (farmerBTN.className.includes("hidden")) {
         farmerBTN.classList.remove("hidden")
+        farmerBTN.classList.add("fadeIn")
     }
     if (farmerText.className.includes("hidden")) {
         farmerText.classList.remove("hidden")
+        farmerBTN.classList.add("fadeIn")
     }
     if (marketText.className.includes("hidden")) {
         marketText.classList.remove("hidden")
+        farmerBTN.classList.add("fadeIn")
     }
     if (marketBTN.className.includes("hidden")) {
         marketBTN.classList.remove("hidden")
+        farmerBTN.classList.add("fadeIn")
     }
 
     wheat += buttonStrength
