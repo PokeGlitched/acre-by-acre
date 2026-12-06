@@ -131,15 +131,6 @@ nextUpgrade.addEventListener(("click"), () => {
     renderUpgrades()
 })
 
-window.updateUI = function() {
-    wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
-    farmerText.textContent = `You have employed ${wheatFarmers} wheat farmer(s)! The next one costs ${wheatFarmerCost.toFixed(0)} coin(s) to hire.`
-    wheatBTN.textContent = `+${Math.ceil(buttonStrength)}🌾`
-    marketText.textContent = `You have ${coins.toFixed(2)} coins! Market Price: ${wheatPrice.toFixed(2)} coin per Wheat`
-    marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
-    wheatProduction.textContent = `You make ${wheatIdleIncome} wheat per second.`
-}
-
 //#region farmstuff
 
 const farmPlots = document.querySelectorAll(".plot")
@@ -185,3 +176,14 @@ window.updateFarmVisual = function() {
     }
 }
 //#endregion
+
+window.updateUI = function() {
+    wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
+    farmerText.textContent = `You have employed ${wheatFarmers} wheat farmer(s)! The next one costs ${wheatFarmerCost.toFixed(0)} coin(s) to hire.`
+    wheatBTN.textContent = `+${Math.ceil(buttonStrength)}🌾`
+    marketText.textContent = `You have ${coins.toFixed(2)} coins! Market Price: ${wheatPrice.toFixed(2)} coin per Wheat`
+    marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
+    wheatProduction.textContent = `You make ${wheatIdleIncome} wheat per second.`
+    updateFarmVisual()
+}
+
