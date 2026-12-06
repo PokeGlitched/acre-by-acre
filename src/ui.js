@@ -159,38 +159,12 @@ window.updateFarmVisual = function() {
     for (let i = 0; i < farmWheat.length; i++) {
         farmPlots[i].classList.remove("empty", "growing", "full")
         
-        if (i === 0) {
-        if (window.wheat > 100) {
+        if (window.wheat >= plotGrowth[i].full) {
             farmPlots[i].classList.add("full")
-        } else if (window.wheat > 1) {
+        } else if (window.wheat >= plotGrowth[i].growing) {
             farmPlots[i].classList.add("growing")
         } else {
             farmPlots[i].classList.add("empty")
-        }
-        } else if (i === 1) {
-        if (window.wheat > 1000) {
-            farmPlots[i].classList.add("full")
-        } else if (window.wheat > 101) {
-            farmPlots[i].classList.add("growing")
-        } else {
-            farmPlots[i].classList.add("empty")
-        }
-        } else if (i === 2) {
-        if (window.wheat > 10000) {
-            farmPlots[i].classList.add("full")
-        } else if (window.wheat > 1001) {
-            farmPlots[i].classList.add("growing")
-        } else {
-            farmPlots[i].classList.add("empty")
-        }
-        } else {
-        if (window.wheat > 100000) {
-            farmPlots[i].classList.add("full")
-        } else if (window.wheat > 10001) {
-            farmPlots[i].classList.add("growing")
-        } else {
-            farmPlots[i].classList.add("empty")
-        }
         }
     }
 }
