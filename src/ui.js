@@ -110,13 +110,13 @@ function renderUpgrades() {
     }
 }
 
-prevUpgrade.addEventListener( () => {
+prevUpgrade.addEventListener(("click"), () => {
     if (currentUpgIndex === 0) currentUpgIndex = upgrades.length - 1
     else currentUpgIndex -= 1
     renderUpgrades()
 })
 
-nextUpgrade.addEventListener( () => {
+nextUpgrade.addEventListener(("click"), () => {
     if (currentUpgIndex === upgrades.length - 1) currentUpgIndex = 0
     else currentUpgIndex += 1
     renderUpgrades()
