@@ -169,7 +169,7 @@ window.updateFarmVisual = function() {
     }
 }
 
-updateFarmVisual()
+window.updateFarmVisual()
 //#endregion
 
 window.updateUI = function() {
