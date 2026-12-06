@@ -25,7 +25,7 @@ window.upgrades = [
         0, // level
         1.5, // costMult
         5, // maxLevel
-        "farmerProduction", // target
+        "wheatFarmerProduction", // target
         "multiply", // effectType
         2 // effectValue
         ),
@@ -107,7 +107,7 @@ function purchaseUpgrade(id) {
         coins -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
-        idleIncome = farmerProduction * farmers
+        idleIncome = wheatFarmerProduction * wheatFarmers
         updateUI()
         renderUpgrades()
     } else if (coins < currentCost) {
