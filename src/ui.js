@@ -72,13 +72,13 @@ window.addEventListener("maxLevelReached", (event) => {
 })
 //#endregion
 
+let currentUpgIndex = 0
+
 function renderUpgrades() {
     if (upgrades) {
-
         upgradeContainer.innerHTML = ""
 
-        let currentUpgIndex = 0
-        let currentUpgrade = upgrades.find((u) => u.id === currentUpgIndex);
+        let currentUpgrade = upgrades[currentUpgIndex];
 
         if (!currentUpgrade) currentUpgIndex = 0
 
@@ -110,6 +110,17 @@ function renderUpgrades() {
     }
 }
 
+prevUpgrade.addEventListener( () => {
+    if (currentUpgIndex === 0) currentUpgIndex = upgrades.length - 1
+    else currentUpgIndex -= 1
+    renderUpgrades()
+})
+
+nextUpgrade.addEventListener( () => {
+    if (currentUpgIndex === upgrades.length - 1) currentUpgIndex = 0
+    else currentUpgIndex += 1
+    renderUpgrades()
+})
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
@@ -119,5 +130,3 @@ window.updateUI = function() {
     marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
     wheatProduction.textContent = `You make ${wheatIdleIncome} wheat per second.`
 }
-
-
