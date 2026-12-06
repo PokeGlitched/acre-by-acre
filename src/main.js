@@ -8,9 +8,13 @@ window.farmerCost = 1
 window.baseCost = 1
 window.costMult = 1.15
 window.farmerProduction = 1
+
 window.coins = 0
 window.wheatPrice = 15
 window.autoSell = false
+window.minPrice = 0.25
+window.maxPrice = 5
+window.marketInt = 30000
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -42,3 +46,30 @@ setInterval(() => {
     wheat += idleIncome / 10
     updateUI()
 }, 100)
+
+function updateMarket() {
+    let roll = Math.random
+    let change
+
+    if (roll < 0.50) {
+        change = 0.01 + Math.random() * 0.04
+    } if (roll < 0.80) {
+        change = 0.05 + Math.random() * 0.05
+    } if (roll < 0.95) {
+        change = 0.10 + Math.random() * 0.10
+    } else {
+        change = 0.20 + Math.random() * 0.20
+    }
+
+    let markDirection
+
+    if (Math.random() < 0.5) {
+        let markDirection = -1
+    } else {
+        let markDirection = 1
+    }
+
+    wheatPrice *= (1 + change * markDirection)
+
+    wheatPrice = Math.max = (minPrice, (Math.min(maxPrice, wheatPrice)))
+}
