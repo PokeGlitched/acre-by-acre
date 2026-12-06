@@ -81,8 +81,14 @@ function purchaseUpgrade(id) {
         
         updateUI()
     } else if (wheat < currentCost) {
-        dispatchEvent(window.CustomEvent("notEnoughWheat"))
+        window.dispatchEvent(new CustomEvent("notEnoughWheat", {
+            detail: {
+                id: currentUpgrade.id
+            }
+        }));
     } else if (currentUpgrade.level >= currentUpgrade.maxLevel) {
-        dispatchEvent(window.CustomEvent("reachedMaxLevel"))
+        window.dispatchEvent(new CustomEvent("maxLevelReached", {
+            detail: currentUpgrade.id
+        }));
     }
 }
