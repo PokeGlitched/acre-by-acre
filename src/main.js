@@ -48,14 +48,14 @@ setInterval(() => {
 }, 100)
 
 function updateMarket() {
-    let roll = Math.random
+    let roll = Math.random()
     let change
 
     if (roll < 0.50) {
         change = 0.01 + Math.random() * 0.04
-    } if (roll < 0.80) {
+    } else if (roll < 0.80) {
         change = 0.05 + Math.random() * 0.05
-    } if (roll < 0.95) {
+    } else if (roll < 0.95) {
         change = 0.10 + Math.random() * 0.10
     } else {
         change = 0.20 + Math.random() * 0.20
@@ -64,14 +64,14 @@ function updateMarket() {
     let markDirection
 
     if (Math.random() < 0.5) {
-        let markDirection = -1
+        markDirection = -1
     } else {
-        let markDirection = 1
+        markDirection = 1
     }
 
     wheatPrice *= (1 + change * markDirection)
 
-    wheatPrice = Math.max = (minPrice, (Math.min(maxPrice, wheatPrice)))
+    wheatPrice = Math.max(minPrice, (Math.min(maxPrice, wheatPrice)))
 }
 
 setInterval(() => {
