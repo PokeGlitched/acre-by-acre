@@ -14,7 +14,7 @@ window.wheatPrice = 1
 window.autoSell = false
 window.minPrice = 0.25
 window.maxPrice = 5
-window.marketInt = 10
+window.marketInt = 10000
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -86,8 +86,8 @@ setInterval(() => {
 }, marketInt)
 
 marketBTN.addEventListener(("click"), () => {
-        wheat -= wheat
         coins += (wheat * wheatPrice).toFixed(2)
+        wheat -= wheat
         updateUI()
     }
 )

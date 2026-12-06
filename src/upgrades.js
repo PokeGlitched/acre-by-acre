@@ -80,7 +80,7 @@ function purchaseUpgrade(id) {
         idleIncome = farmerProduction * farmers
         updateUI()
         renderUpgrades()
-    } else if (wheat < currentCost) {
+    } else if (coins < currentCost) {
         window.dispatchEvent(new CustomEvent("notEnoughWheat", {
             detail: {
                 id: currentUpgrade.id
