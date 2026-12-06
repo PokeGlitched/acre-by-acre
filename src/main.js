@@ -14,7 +14,7 @@ window.wheatPrice = 1
 window.autoSell = false
 window.minPrice = 0.25
 window.maxPrice = 5
-window.marketInt = 30000
+window.marketInt = 10000
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -76,4 +76,5 @@ function updateMarket() {
 
 setInterval(() => {
     updateMarket()
+    console.log(`New wheat price: ${wheatPrice.toFixed(2)}`)
 }, marketInt)
