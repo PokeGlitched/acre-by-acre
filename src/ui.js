@@ -170,6 +170,15 @@ window.updateFarmVisual = function() {
 }
 
 window.updateFarmVisual()
+
+function winterCheck() {
+    Object.values(plotGrowth).every((plot) => {
+        if (window.wheat >= plot.full) return
+    })
+}
+
+window.winterSurvived = false
+
 //#endregion
 
 window.updateUI = function() {
