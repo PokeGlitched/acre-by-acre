@@ -37,10 +37,10 @@ const sect = {
 
 //#region nav
 
-    sect.Mark.style.display = "none"
-    sect.Upgs.style.display = "none"
-    sect.Farm.style.display = "flex"
-    sect.Wntr.style.display = "none"
+sect.Mark.style.display = "none"
+sect.Upgs.style.display = "none"
+sect.Farm.style.display = "flex"
+sect.Wntr.style.display = "none"
 
 nav.Farm.addEventListener(("click"), () => {
     sect.Mark.style.display = "none"
@@ -96,6 +96,7 @@ window.addEventListener("maxLevelReached", (event) => {
 })
 //#endregion
 
+//#region upgrades
 let currentUpgIndex = 0
 
 function renderUpgrades() {
@@ -145,6 +146,7 @@ nextUpgrade.addEventListener(("click"), () => {
     else currentUpgIndex += 1
     renderUpgrades()
 })
+//#endregion
 
 //#region farmstuff
 
