@@ -10,6 +10,7 @@ window.costMult = 1.15
 window.farmerProduction = 1
 window.coins = 0
 window.wheatPrice = 15
+window.autoSell = false
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
