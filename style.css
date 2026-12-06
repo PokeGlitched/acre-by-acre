@@ -159,3 +159,26 @@ button {
     box-shadow: 2px 3px 5px #3F3025;
     overflow: hidden;
 }
+
+.wheat {
+    width: 8px;
+    height: 16px;
+    aspect-ratio: 1/2;
+    background-color: #edc05e;
+    z-index: 10;
+    display: flex;
+    border-top-left-radius: 1px;
+    border-top-right-radius: 1px;
+
+    ::before {
+        content: "";
+        width: 8px;
+        height: 16px;
+        background-color: #edc05e;
+        border-radius: 50%;
+    }
+
+    ::after {
+
+    }
+}
