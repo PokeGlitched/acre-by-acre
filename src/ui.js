@@ -10,6 +10,9 @@ const marketBTN = document.getElementById("marketSell")
 const upgradesBTN = document.getElementById("upgrades")
 const upgradeContainer = document.getElementById("upgradeContainer")
 
+const header = document.querySelector("header")
+const gameContainer = document.getElementById("gameContainer")
+
 upgradesBTN.addEventListener("click", () => {
     if (upgradeContainer.className.includes("hidden")) {
     upgradeContainer.classList.remove("hidden")
