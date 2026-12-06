@@ -8,6 +8,8 @@ window.farmerCost = 1
 window.baseCost = 1
 window.costMult = 1.15
 window.farmerProduction = 1
+window.coins = 0
+window.wheatPrice = 15
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
