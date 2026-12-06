@@ -213,3 +213,7 @@ button {
     top: -8px;
     transform: translate(20%, 0%);
     }
+
+.plot.empty { opacity: 0.5; }
+.plot.growing { opacity: 0.8; }
+.plot.full { opacity: 1; }

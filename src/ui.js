@@ -139,3 +139,49 @@ window.updateUI = function() {
     marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
     wheatProduction.textContent = `You make ${wheatIdleIncome} wheat per second.`
 }
+
+//#region farmstuff
+
+const farmPlots = document.querySelectorAll(".plot")
+const farmWheat = document.querySelectorAll(".wheat")
+
+window.updateFarmVisual = function() {
+    for (let i = 0; i < farmWheat.length; i++) {
+        farmPlots[i].classList.remove("empty", "growing", "full")
+        
+        if (i === 0) {
+        if (wheat > 100) {
+            farmPlots[i].classList.add("full")
+        } else if (wheat > 1) {
+            farmPlots[i].classList.add("growing")
+        } else {
+            farmPlots[i].classList.add("empty")
+        }
+        } else if (i === 1) {
+        if (wheat > 1000) {
+            farmPlots[i].classList.add("full")
+        } else if (wheat > 101) {
+            farmPlots[i].classList.add("growing")
+        } else {
+            farmPlots[i].classList.add("empty")
+        }
+        } else if (i === 2) {
+        if (wheat > 10000) {
+            farmPlots[i].classList.add("full")
+        } else if (wheat > 1001) {
+            farmPlots[i].classList.add("growing")
+        } else {
+            farmPlots[i].classList.add("empty")
+        }
+        } else {
+        if (wheat > 100000) {
+            farmPlots[i].classList.add("full")
+        } else if (wheat > 10001) {
+            farmPlots[i].classList.add("growing")
+        } else {
+            farmPlots[i].classList.add("empty")
+        }
+        }
+    }
+}
+//#endregion
