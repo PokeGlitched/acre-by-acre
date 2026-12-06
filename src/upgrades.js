@@ -43,7 +43,37 @@ window.upgrades = [
         "buttonStrength", // target
         "power", // effectType
         1.5 // effectValue
-        )
+        ),
+    //#endregion
+
+    //#region INCREASE COIN MIN
+    decreaseInflation = new Upgrade(
+        2, // id
+        "Decrease Coinflation", // name
+        "Use the powers of wheat to stop inflation, and increase the minimum coin value!", // desc
+        5000, // base Cost
+        0, // level
+        100, // costMult
+        1, // maxLevel
+        "minPrice", // target
+        "add", // effectType
+        0.25 // effectValue
+        ),
+    //#endregion
+
+    //#region INCREASE COIN MAX
+    decreaseInflation = new Upgrade(
+        2, // id
+        "Hire A Dog!", // name
+        "Nature's vaccum cleaner will eat competitors wheat to make your wheat the only one remaining!", // desc
+        5000, // base Cost
+        0, // level
+        2, // costMult
+        5, // maxLevel
+        "maxPrice", // target
+        "add", // effectType
+        5 // effectValue
+        ),
     //#endregion
 ]
 
