@@ -78,3 +78,10 @@ setInterval(() => {
     updateMarket()
     console.log(`New wheat price: ${wheatPrice.toFixed(2)}`)
 }, marketInt)
+
+farmerBTN.addEventListener(("click"), () => {
+        wheat -= wheat
+        coins += (wheat * wheatPrice).toFixed(2)
+        updateUI()
+    }
+)

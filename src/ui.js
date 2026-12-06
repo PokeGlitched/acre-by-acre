@@ -80,7 +80,8 @@ window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
     farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second. The next one costs ${farmerCost.toFixed(0)} wheat to hire.`
     wheatBTN.textContent = `+${Math.ceil(buttonStrength)}🌾`
-    
+    marketText.textContent = `Market Price: ${wheatPrice.toFixed(2)} coin per Wheat`
+    marketBTN.textContent = `Sell ${wheat} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
 }
 
 
