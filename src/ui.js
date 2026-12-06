@@ -31,7 +31,7 @@ const sect = {
     Farm: document.getElementById("sectFarm"),
     Mark: document.getElementById("sectMark"),
     Upgs: document.getElementById("sectUpgs"),
-    Wntr: document.getElementById("navWntr"),
+    Wntr: document.getElementById("sectWntr"),
 }
 //#endregion
 
