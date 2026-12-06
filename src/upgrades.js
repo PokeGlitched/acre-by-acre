@@ -62,8 +62,8 @@ window.upgrades = [
     //#endregion
 
     //#region INCREASE COIN MAX
-    decreaseInflation = new Upgrade(
-        2, // id
+    doggy = new Upgrade(
+        3, // id
         "Hire A Dog!", // name
         "Nature's vaccum cleaner will eat competitors wheat to make your wheat the only one remaining!", // desc
         5000, // base Cost
