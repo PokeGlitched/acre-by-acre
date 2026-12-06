@@ -143,15 +143,17 @@ button {
     font-family: var(--Fraunces);
 }
 
-#farmPlots {
+#plots {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
 }
 
-.farmPlot {
+.plot {
     background-color: #6E4F3A;
     border-radius: 8px;
     width: auto;
     aspect-ratio: 1 / 1;
+    border-style: solid;
+    border-color: #37281D;
 }
