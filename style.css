@@ -156,4 +156,6 @@ button {
     aspect-ratio: 1 / 1;
     border-style: solid;
     border-color: #37281D;
+    box-shadow: 2px 3px 5px #3F3025;
+    overflow: hidden;
 }
