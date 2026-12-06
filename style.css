@@ -115,4 +115,18 @@ button {
     display: flex;
     flex-direction: column;
     gap: 12px;
-} 
+}
+
+#resourceDashboard {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    font-family: var(--Chaptery);
+}
+
+#resourceDashboard > div {
+    background-color: #F5EBD8;
+    border: 2px solid #A8794E;
+    border-radius: 12px;
+    padding: 16px;
+}
