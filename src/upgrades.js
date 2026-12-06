@@ -65,7 +65,7 @@ function applyUpgrade(id) {
 
 function purchaseUpgrade(id) {
     let currentUpgrade = upgrades.find((u) => u.id === id);
-    
+
     if (currentUpgrade == undefined) {
         console.log("UPGRADE ERROR: ID DOES NOT EXIST")
         return
@@ -78,7 +78,7 @@ function purchaseUpgrade(id) {
         currentUpgrade.level += 1
         applyUpgrade(id)
         idleIncome = farmerProduction * farmers
-        
+
         updateUI()
     } else if (wheat < currentCost) {
         window.dispatchEvent(new CustomEvent("notEnoughWheat", {
@@ -88,7 +88,9 @@ function purchaseUpgrade(id) {
         }));
     } else if (currentUpgrade.level >= currentUpgrade.maxLevel) {
         window.dispatchEvent(new CustomEvent("maxLevelReached", {
-            detail: currentUpgrade.id
+            detail: {
+                id: currentUpgrade.id
+            }
         }));
     }
 }
