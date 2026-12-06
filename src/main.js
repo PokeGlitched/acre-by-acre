@@ -1,13 +1,13 @@
 //#region VARS
 window.wheat = 0
-window.farmers = 0
-window.idleIncome = 0
+window.wheatFarmers = 0
+window.wheatIdleIncome = 0
 window.buttonStrength = 1
 
-window.farmerCost = 1
+window.wheatFarmerCost = 1
 window.baseCost = 1
 window.costMult = 1.15
-window.farmerProduction = 1
+window.wheatFarmerProduction = 1
 
 window.coins = 0
 window.wheatPrice = 1
@@ -43,19 +43,19 @@ wheatBTN.addEventListener(("click"), () => {
 })
 
 farmerBTN.addEventListener(("click"), () => {
-    if (wheat >= farmerCost) {
-        wheat -= farmerCost
-        farmers++
+    if (coins >= wheatFarmerCost) {
+        coins -= wheatFarmerCost
+        wheatFarmers++
 
-        idleIncome = farmers * farmerProduction
-        farmerCost = (baseCost * Math.pow(costMult, farmers))
+        wheatIdleIncome = wheatFarmers * wheatFarmerProduction
+        farmerCost = (baseCost * Math.pow(costMult, wheatFarmers))
 
         updateUI()
     }
 })
 
 setInterval(() => {
-    wheat += idleIncome / 10
+    wheat += wheatIdleIncome / 10
     updateUI()
 }, 100)
 

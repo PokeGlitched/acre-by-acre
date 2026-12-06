@@ -7,6 +7,8 @@ const wheatBTN = document.getElementById("getWheat")
 const farmerBTN = document.getElementById("employFarmer")
 const marketBTN = document.getElementById("marketSell")
 
+const wheatProduction = document.getElementById("wheatMeter")
+
 const upgradesBTN = document.getElementById("upgrades")
 const upgradeContainer = document.getElementById("upgradeContainer")
 
@@ -81,10 +83,11 @@ function renderUpgrades() {
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
-    farmerText.textContent = `You have employed ${farmers} farmer(s)! They make ${idleIncome} per second. The next one costs ${farmerCost.toFixed(0)} wheat to hire.`
+    farmerText.textContent = `You have employed ${wheatFarmers} wheat farmer(s)! The next one costs ${farmerCost.toFixed(0)} coin(s) to hire.`
     wheatBTN.textContent = `+${Math.ceil(buttonStrength)}🌾`
     marketText.textContent = `You have ${coins.toFixed(2)} coins! Market Price: ${wheatPrice.toFixed(2)} coin per Wheat`
     marketBTN.textContent = `Sell ${wheat.toFixed(0)} Wheat for +${(wheat * wheatPrice).toFixed(2)}🪙`
+    wheatProduction.textContent = `You make ${idleIncome} wheat per second.`
 }
 
 
