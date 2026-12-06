@@ -73,3 +73,7 @@ function updateMarket() {
 
     wheatPrice = Math.max = (minPrice, (Math.min(maxPrice, wheatPrice)))
 }
+
+setInterval(() => {
+    updateMarket()
+}, marketInt)
