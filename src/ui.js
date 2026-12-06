@@ -19,20 +19,20 @@ upgradesBTN.addEventListener("click", () => {
 
 window.addEventListener("notEnoughWheat", (event) => {
     let currentUpgradeId = event.detail.id
+    let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
     let currentUpgCost = currentUpgCard.lastElementChild
-
     currentUpgCost.textContent = "Not enough wheat to purchase this upgrade!"
     setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
 })
 
 window.addEventListener("maxLevelReached", (event) => {
     let currentUpgradeId = event.detail.id
+    let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
     let currentUpgCost = currentUpgCard.lastElementChild
-
     currentUpgCost.textContent = "Reached Max Level for This Upgrade"
-    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgCard.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
+    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
 })
 
 setInterval(() => {
