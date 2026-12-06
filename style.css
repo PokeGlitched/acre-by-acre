@@ -186,8 +186,8 @@ button {
     background-color: #edc05e;
     border-radius: 50%;
     position: absolute;
-    top: -8px;
-    left: -8px;
+    top: -6px;
+    left: -6px;
     transform: rotate(-30deg);
     }
 
@@ -198,7 +198,18 @@ button {
     background-color: #edc05e;
     border-radius: 50%;
     position: absolute;
-    top: -8px;
-    right: -8px;
+    top: -6px;
+    right: -6px;
     transform: rotate(30deg);
+    }
+
+.grain {
+    content: "";
+    width: 8px;
+    height: 16px;
+    background-color: #edc05e;
+    border-radius: 50%;
+    position: absolute;
+    top: -8px;
+    transform: translate(20%, 0%);
     }
