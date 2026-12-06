@@ -48,7 +48,7 @@ farmerBTN.addEventListener(("click"), () => {
         wheatFarmers++
 
         wheatIdleIncome = wheatFarmers * wheatFarmerProduction
-        farmerCost = (baseCost * Math.pow(costMult, wheatFarmers))
+        wheatFarmerCost = (baseCost * Math.pow(costMult, wheatFarmers))
 
         updateUI()
     }
