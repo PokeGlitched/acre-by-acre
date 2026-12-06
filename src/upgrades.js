@@ -107,7 +107,7 @@ function purchaseUpgrade(id) {
         coins -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
-        idleIncome = wheatFarmerProduction * wheatFarmers
+        wheatIdleIncome = wheatFarmerProduction * wheatFarmers
         updateUI()
         renderUpgrades()
     } else if (coins < currentCost) {
