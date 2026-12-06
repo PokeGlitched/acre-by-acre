@@ -73,8 +73,8 @@ function purchaseUpgrade(id) {
 
     let currentCost = currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)
 
-    if (wheat >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level < currentUpgrade.maxLevel)) {
-        wheat -= currentCost
+    if (coins >= currentCost && (currentUpgrade.maxLevel === null || currentUpgrade.level < currentUpgrade.maxLevel)) {
+        coins -= currentCost
         currentUpgrade.level += 1
         applyUpgrade(id)
         idleIncome = farmerProduction * farmers

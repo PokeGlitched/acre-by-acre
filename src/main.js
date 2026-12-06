@@ -14,7 +14,7 @@ window.wheatPrice = 1
 window.autoSell = false
 window.minPrice = 0.25
 window.maxPrice = 5
-window.marketInt = 10000
+window.marketInt = 10
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -23,6 +23,12 @@ wheatBTN.addEventListener(("click"), () => {
     }
     if (farmerText.className.includes("hidden")) {
         farmerText.classList.remove("hidden")
+    }
+    if (marketText.className.includes("hidden")) {
+        marketText.classList.remove("hidden")
+    }
+    if (marketBTN.className.includes("hidden")) {
+        marketBTN.classList.remove("hidden")
     }
 
     wheat += buttonStrength
@@ -76,10 +82,10 @@ function updateMarket() {
 
 setInterval(() => {
     updateMarket()
-    console.log(`New wheat price: ${wheatPrice.toFixed(2)}`)
+    updateUI()
 }, marketInt)
 
-farmerBTN.addEventListener(("click"), () => {
+marketBTN.addEventListener(("click"), () => {
         wheat -= wheat
         coins += (wheat * wheatPrice).toFixed(2)
         updateUI()
