@@ -15,6 +15,9 @@ const upgradeContainer = document.getElementById("upgradeContainer")
 const header = document.querySelector("header")
 const gameContainer = document.getElementById("gameContainer")
 
+const prevUpgrade = document.getElementById("prevUpg")
+const nextUpgrade = document.getElementById("nextUpg")
+
 const nav = {
     Farm: document.getElementById("navFarm"),
     Mark: document.getElementById("navMark"),
