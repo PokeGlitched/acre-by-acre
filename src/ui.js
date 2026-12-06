@@ -39,7 +39,7 @@ window.addEventListener("maxLevelReached", (event) => {
     let currentUpgCard = document.getElementById(`upgrade-${currentUpgradeId}`);
     let currentUpgCost = currentUpgCard.lastElementChild
     currentUpgCost.textContent = "Max Level Reached (for this upgrade - try another one!)"
-    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
+    setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
 })
 
 function renderUpgrades() {
