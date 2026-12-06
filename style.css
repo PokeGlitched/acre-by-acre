@@ -1,3 +1,12 @@
+.corner-logo {
+    position: fixed;
+      top: 16px;
+      right: 16px;
+      width: 80px;
+      height: auto;
+      z-index: 1001;
+}
+
 @font-face {
     font-family: "Chaptery";
     src: url("fonts/chaptery/Chaptery-Zp1xm.ttf") format("truetype")
