@@ -45,19 +45,12 @@ nav.Upgs.addEventListener(("click"), () => {
     sect.Mark.style.display = "none"
     sect.Upgs.style.display = "flex"
     sect.Farm.style.display = "none"
+
+    renderUpgrades()
 })
 //#endregion
 
-upgradesBTN.addEventListener("click", () => {
-    if (upgradeContainer.className.includes("hidden")) {
-    upgradeContainer.classList.remove("hidden")
-    renderUpgrades()
-    } else {
-        upgradeContainer.classList.add("hidden")
-    }
-    }
-)
-
+//#region buttonErrors
 window.addEventListener("notEnoughWheat", (event) => {
     let currentUpgradeId = event.detail.id
     let currentUpgrade = upgrades.find((u) => u.id === currentUpgradeId)
@@ -74,6 +67,7 @@ window.addEventListener("maxLevelReached", (event) => {
     currentUpgCost.textContent = "Max Level Reached (for this upgrade - try another one!)"
     setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Coins`), 1000)
 })
+//#endregion
 
 function renderUpgrades() {
     if (upgrades) {
