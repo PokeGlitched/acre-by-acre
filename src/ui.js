@@ -11,6 +11,7 @@ const upgradeContainer = document.getElementById("upgradeContainer")
 upgradesBTN.addEventListener("click", () => {
     if (upgradeContainer.className.includes("hidden")) {
     upgradeContainer.classList.remove("hidden")
+    renderUpgrades()
     } else {
         upgradeContainer.classList.add("hidden")
     }
@@ -34,7 +35,7 @@ window.addEventListener("maxLevelReached", (event) => {
     setTimeout(() => (currentUpgCost.textContent = `Price: ${(currentUpgrade.baseCost * Math.pow(currentUpgrade.costMultiplier, currentUpgrade.level)).toFixed(0)} Wheat`), 1000)
 })
 
-setInterval(() => {
+function renderUpgrades() {
     if (upgrades) {
 
         upgradeContainer.innerHTML = ""
@@ -71,7 +72,7 @@ setInterval(() => {
             upgradeContainer.appendChild(currentUpgCard)
         }
     }
-}, 1000)
+}
 
 window.updateUI = function() {
     wheatText.textContent = `You own ${wheat.toFixed(0)} wheat!`
