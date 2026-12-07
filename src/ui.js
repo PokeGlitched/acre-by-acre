@@ -1,3 +1,7 @@
+window.formatNumber = function(number) {
+    return Math.floor(number).toLocaleString("en-US")
+}
+
 //#region consts
 const wheatText = document.getElementById("wheatCount")
 const farmerText = document.getElementById("farmerCount")

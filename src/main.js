@@ -20,6 +20,9 @@ window.rebirthCounts = 0
 window.winterWheatGoal = window.plotGrowth[3].full
 
 window.rebirthMult = 1
+
+window.permanentFarmerLevel = 0
+window.permanentFarmerCost = 3
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
