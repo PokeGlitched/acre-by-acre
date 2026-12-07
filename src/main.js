@@ -18,6 +18,8 @@ window.marketInt = 10000
 window.rebirthPoints = 0
 window.rebirthCounts = 0
 window.winterWheatGoal = window.plotGrowth[3].full
+
+window.rebirthMult = 1
 //#endregion
 
 wheatBTN.addEventListener(("click"), () => {
@@ -110,11 +112,10 @@ window.rebirth = function () {
         window.wheatPrice = 1
         window.minPrice = 0.25
         window.maxPrice = 5
-        window.marketInt /= 
-        window.winterWheatGoal *= 10
     
         window.winterSurvived = false
 
+        window.rebirthMult *= 10
         updateUI()
     }
 }

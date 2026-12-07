@@ -156,20 +156,20 @@ const farmWheat = document.querySelectorAll(".wheat")
 
 window.plotGrowth = {
     0: {
-        growing: 1,
-        full: 100
+        growing: 1 * window.rebirthMult,
+        full: 100 * window.rebirthMult
     },
     1: {
-        growing: 101,
-        full: 1000,
+        growing: 101 * window.rebirthMult,
+        full: 1000 * window.rebirthMult,
     },
     2: {
-        growing: 1001,
-        full: 10000,
+        growing: 1001 * window.rebirthMult,
+        full: 10000 * window.rebirthMult,
     },
     3: {
-        growing: 10001,
-        full: 100000
+        growing: 10001 * window.rebirthMult,
+        full: 100000 * window.rebirthMult
     }
 }
 
